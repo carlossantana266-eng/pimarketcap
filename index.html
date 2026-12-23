@@ -768,6 +768,14 @@
   function getProState() {
     try { return JSON.parse(localStorage.getItem(PRO_STATE_KEY) || '{}'); } catch { return {}; }
   }
+  function getSupabasePublicConfig() {
+    try {
+      const cfg = JSON.parse(localStorage.getItem(SB_CONFIG_KEY) || 'null');
+      return cfg?.url && cfg?.key ? { url: cfg.url, key: cfg.key } : null;
+    } catch {
+      return null;
+    }
+  }
   function setProStatus(msg, isPro = false) {
     const el = $('pro-status');
     const badge = $('pro-badge');
@@ -851,60 +859,34 @@
   async function notifyPaymentBackend(action, payload) {
     const cfg = getProConfig();
     if (!cfg.verifyEndpoint) return { skipped: true };
+
+    const sbCfg = getSupabasePublicConfig();
+    const headers = { 'Content-Type': 'application/json' };
+
+    if (sbCfg?.key) {
+      headers.apikey = sbCfg.key;
+      headers.Authorization = `Bearer ${sbCfg.key}`;
+    }
+
+    if (sbClient?.auth?.getSession) {
+      try {
+        const { data } = await sbClient.auth.getSession();
+        const token = data?.session?.access_token;
+        if (token) headers.Authorization = `Bearer ${token}`;
+      } catch {}
+    }
+
     const res = await fetch(cfg.verifyEndpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({ action, ...payload })
     });
-    if (!res.ok) throw new Error(`Backend respondeu ${res.status}`);
-    return res.json().catch(() => ({ ok: true }));
-  }
-  async function payProWithPi() {
-    const btn = $('pi-pay-pro');
-    const planRaw = $('pi-plan-select')?.value || 'pro_monthly:5';
-    const [plan, amountStr] = planRaw.split(':');
-    const amount = Number(amountStr) || 5;
-    const sandbox = ($('pi-sandbox-mode')?.value || 'true') === 'true';
-    if (!sbClient) { setProStatus('Conecte o Supabase na aba Conexão online antes de assinar.'); return; }
-    const { data: { user } } = await sbClient.auth.getUser();
-    if (!user) { setProStatus('Faça login na aba Conexão online para vincular o Pro à sua conta.'); return; }
-    if (btn) btn.disabled = true;
-    setProStatus('Carregando Pi SDK…');
-    try {
-      const sdkOk = await ensurePiSdk(sandbox);
-      if (!sdkOk || !window.Pi?.createPayment) {
-        setProStatus('Pi SDK indisponível. Abra o PiMarket Cap dentro do Pi Browser para pagar com Pi.');
-        return;
-      }
-      setProStatus(`Aguardando aprovação de ${amount} PI no Pi Browser…`);
-      window.Pi.createPayment(
-        { amount, memo: `PiMarket Cap ${plan}`, metadata: { plan, userId: user.id, email: user.email } },
-        {
-          onReadyForServerApproval: async (paymentId) => {
-            try {
-              await notifyPaymentBackend('approve', { paymentId, plan, userId: user.id });
-              setProStatus(`Pagamento ${paymentId} enviado para aprovação…`);
-            } catch (e) {
-              setProStatus(`Falha ao aprovar no servidor: ${e.message}`);
-            }
-          },
-          onReadyForServerCompletion: async (paymentId, txid) => {
-            try {
-              const resp = await notifyPaymentBackend('complete', { paymentId, txid, plan, userId: user.id });
-              localStorage.setItem(PRO_STATE_KEY, JSON.stringify({ active: true, plan, lastTx: { paymentId, txid, status: resp?.skipped ? 'pending_server_verify' : 'completed' } }));
-              if ($('pro-last-tx')) $('pro-last-tx').textContent = `Última transação: ${paymentId} (${txid})`;
-              setProStatus(resp?.skipped ? 'Pagamento concluído no Pi Browser. Configure o endpoint backend para validação definitiva.' : 'Assinatura Pro confirmada e ativa!', true);
-            } catch (e) {
-              setProStatus(`Erro ao concluir no servidor: ${e.message}`);
-            }
-          },
-          onCancel: () => setProStatus('Pagamento cancelado pelo usuário.'),
-          onError: (err) => setProStatus(`Erro no pagamento Pi: ${err?.message || 'falha desconhecida'}`)
-        }
-      );
-    } finally {
-      if (btn) btn.disabled = false;
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data?.error || `Backend respondeu ${res.status}`);
     }
+    return Object.keys(data).length ? data : { ok: true };
   }
   function exportProData() {
     const payload = {
@@ -923,7 +905,7 @@
     URL.revokeObjectURL(url);
     setProStatus('Backup JSON exportado com sucesso.', !!getProState().active);
   }
-    async function payProWithPi() {
+  async function payProWithPi() {
     const btn = $('pi-pay-pro');
     const planRaw = $('pi-plan-select')?.value || 'pro_monthly:5';
     const [plan, amountStr] = planRaw.split(':');
@@ -947,7 +929,6 @@
       if (typeof window.Pi.authenticate === 'function') {
         const auth = await window.Pi.authenticate(['payments'], (payment) => {
           setProStatus('Pagamento incompleto encontrado: ' + (payment?.identifier || 'sem ID'));
-          onPiIncompletePaymentFound(payment);
         });
         setProStatus(`2. Autenticado (${auth?.user?.username || 'ok'}). Abrindo modal de ${amount} PI…`);
       } else {
