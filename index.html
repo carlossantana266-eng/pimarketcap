@@ -583,8 +583,12 @@ button:active:not(:disabled){transform:scale(.97)}
     sbAuthStatus(session?.user ? `Conectado como ${session.user.email}` : 'Não autenticado.');
     if (!sbAuthSubscribed) {
       sbAuthSubscribed = true;
-      sbClient.auth.onAuthStateChange((_event, s) => sbAuthStatus(s?.user ? `Conectado como ${s.user.email}` : 'Não autenticado.'));
+      sbClient.auth.onAuthStateChange((_event, s) => {
+        sbAuthStatus(s?.user ? `Conectado como ${s.user.email}` : 'Não autenticado.');
+        refreshProEntitlement();
+      });
     }
+    await refreshProEntitlement();
   }
   async function sbSignup() {
     if (!sbClient) { sbAuthStatus('Configure o Supabase primeiro.'); return; }
@@ -598,6 +602,7 @@ button:active:not(:disabled){transform:scale(.97)}
     const email = ($('sb-email')?.value || '').trim(), password = $('sb-password')?.value || '';
     const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
     sbAuthStatus(error ? `Erro: ${error.message}` : `Bem-vindo, ${data.user.email}`);
+    if (!error) await refreshProEntitlement();
   }
   async function sbLogout() {
     if (!sbClient) return;
@@ -721,6 +726,7 @@ button:active:not(:disabled){transform:scale(.97)}
       `HTTPS: ${https ? 'ativo' : local ? 'arquivo local — publique em HTTPS' : 'não ativo'}`,
       `Biblioteca Supabase: ${lib ? 'carregada' : 'indisponível'}`,
       `Cliente Supabase: ${configured ? 'configurado' : 'não configurado'}`,
+      `Pi SDK: ${window.Pi ? 'presente' : 'não carregado'}`,
       `Link compartilhável: ${https ? 'endereço publicado' : 'exige hospedagem HTTPS'}`
     ];
     const target = $('launch-diagnostics'); if (target) target.textContent = items.join(' | ');
@@ -811,7 +817,9 @@ button:active:not(:disabled){transform:scale(.97)}
     refreshProEntitlement();
   }
   function saveProConfig() {
-    const endpoint = ($('pi-verify-endpoint')?.value || '').trim();
+    const rawEndpoint = ($('pi-verify-endpoint')?.value || '').trim();
+    const endpoint = rawEndpoint.replace(/^\[|\]$/g, '').trim();
+    if ($('pi-verify-endpoint')) $('pi-verify-endpoint').value = endpoint;
     if (endpoint && !/^https:\/\//i.test(endpoint)) {
       setProStatus('Informe um endpoint iniciado por https:// ou deixe em branco.');
       return;
@@ -840,39 +848,43 @@ button:active:not(:disabled){transform:scale(.97)}
         if ($('pro-last-tx')) $('pro-last-tx').textContent = `Última transação: ${data.payment_id} (${data.status})`;
       } else if (st.active) {
         setProStatus(`Status: Pro local em cache para ${user.email} (sem assinatura confirmada no banco).`, true);
+      } else {
+        setProStatus(`Status: Gratuito — conta Supabase ligada (${user.email}). Pronto para assinar.`, false);
       }
     } catch {}
   }
   function ensurePiSdk(sandbox = true) {
     return new Promise(resolve => {
-      const initPi = () => {
+      const finish = () => {
         try {
           if (!piSdkReady && window.Pi?.init) {
             window.Pi.init({ version: '2.0', sandbox: !!sandbox });
             piSdkReady = true;
           }
-        } catch {}
-        resolve(!!window.Pi?.createPayment);
+        } catch (e) {
+          console.warn('Pi.init falhou:', e);
+        }
+        resolve(!!(window.Pi?.authenticate && window.Pi?.createPayment));
       };
-      if (window.Pi) return initPi();
+      if (window.Pi) return finish();
       const existing = document.querySelector('script[data-pi-sdk]');
       if (existing) {
-        existing.addEventListener('load', initPi, { once: true });
+        existing.addEventListener('load', finish, { once: true });
         existing.addEventListener('error', () => resolve(false), { once: true });
         return;
       }
       const s = document.createElement('script');
       s.src = 'https://sdk.minepi.com/pi-sdk.js';
-      s.async = true;
       s.dataset.piSdk = '1';
-      s.onload = initPi;
+      s.onload = finish;
       s.onerror = () => resolve(false);
       document.body.appendChild(s);
     });
   }
   async function notifyPaymentBackend(action, payload) {
     const cfg = getProConfig();
-    if (!cfg.verifyEndpoint) return { skipped: true };
+    const endpoint = (cfg.verifyEndpoint || '').replace(/^\[|\]$/g, '').trim();
+    if (!endpoint) return { skipped: true };
 
     const sbCfg = getSupabasePublicConfig();
     const headers = { 'Content-Type': 'application/json' };
@@ -890,7 +902,7 @@ button:active:not(:disabled){transform:scale(.97)}
       } catch {}
     }
 
-    const res = await fetch(cfg.verifyEndpoint, {
+    const res = await fetch(endpoint, {
       method: 'POST',
       headers,
       body: JSON.stringify({ action, ...payload })
@@ -940,14 +952,14 @@ button:active:not(:disabled){transform:scale(.97)}
         return;
       }
 
-      if (typeof window.Pi.authenticate === 'function') {
-        const auth = await window.Pi.authenticate(['payments'], (payment) => {
-          setProStatus('Pagamento incompleto encontrado: ' + (payment?.identifier || 'sem ID'));
-        });
-        setProStatus(`2. Autenticado (${auth?.user?.username || 'ok'}). Abrindo modal de ${amount} PI…`);
-      } else {
-        setProStatus(`2. Abrindo modal de ${amount} PI…`);
-      }
+      const authPromise = window.Pi.authenticate(['payments'], (payment) => {
+        setProStatus('Pagamento incompleto encontrado: ' + (payment?.identifier || 'sem ID'));
+      });
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('Tempo esgotado no Pi Browser. Confirme se o domínio está autorizado no Portal da Pi e o modo Sandbox/Mainnet bate com o app.')), 20000)
+      );
+      const auth = await Promise.race([authPromise, timeoutPromise]);
+      setProStatus(`2. Autenticado (${auth?.user?.username || 'ok'}). Abrindo modal de ${amount} PI…`);
 
       window.Pi.createPayment(
         { amount, memo: `PiMarket Cap ${plan}`, metadata: { plan, userId: user.id, email: user.email } },
