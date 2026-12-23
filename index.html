@@ -9,6 +9,21 @@
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}a{overflow-wrap:anywhere}.tabs{scrollbar-width:thin}button:disabled{opacity:.55;cursor:not-allowed}@media(max-width:480px){.app{padding:12px 10px 70px}.card{padding:14px}.brand h1{font-size:16px}.tab{padding:10px 12px}.price{font-size:30px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .legal-content{line-height:1.75;max-width:850px}.legal-content h3{color:var(--orange);margin-top:24px}.legal-content a,.footer a{color:var(--orange)}.legal-content p,.legal-content li{color:var(--text)}.legal-content ul{padding-left:22px}.footer-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:15px}.footer-links button{border:0;background:transparent;color:var(--orange);text-decoration:underline;font-size:13px;padding:6px}.legal-muted{color:var(--muted)!important;font-size:13px}
 .pro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.pro-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}.pro-list li{padding:10px 12px;border-radius:12px;background:var(--panel2);font-size:13px;color:var(--text)}.pro-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#2e2313;color:var(--orange);border:1px solid #644819}.pro-badge.active{background:#183327;color:var(--green);border-color:#265943}@media(max-width:720px){.pro-grid{grid-template-columns:1fr}}
+button{transition:transform .12s ease,background-color .2s ease,box-shadow .2s ease,border-color .2s ease,color .2s ease}
+button:active:not(:disabled){transform:scale(.97)}
+#pi-pay-pro{background:linear-gradient(135deg,#ffbe3b,#d9820b);color:#1b1103;border:1px solid #ffd275;font-weight:700;box-shadow:0 4px 16px rgba(245,166,35,.34)}
+#pi-pay-pro:hover:not(:disabled){background:linear-gradient(135deg,#ffcb5c,#eb9212);box-shadow:0 6px 20px rgba(245,166,35,.48)}
+#pro-save-cfg,#sb-save,#sb-login,#projectform button[type="submit"]{background:linear-gradient(135deg,#16a34a,#0d9488);color:#f4fff9;border:1px solid #34d399;font-weight:600;box-shadow:0 4px 14px rgba(16,185,129,.24)}
+#pro-save-cfg:hover:not(:disabled),#sb-save:hover:not(:disabled),#sb-login:hover:not(:disabled),#projectform button[type="submit"]:hover:not(:disabled){background:linear-gradient(135deg,#22c55e,#14b8a6)}
+#pro-export-btn,#refresh,#directory-refresh,#loadnews,#admin-load,#sb-test,#sb-signup,#launch-check{background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(96,165,250,.45);font-weight:600}
+#pro-export-btn:hover:not(:disabled),#refresh:hover:not(:disabled),#directory-refresh:hover:not(:disabled),#loadnews:hover:not(:disabled),#admin-load:hover:not(:disabled),#sb-test:hover:not(:disabled),#sb-signup:hover:not(:disabled),#launch-check:hover:not(:disabled){background:rgba(59,130,246,.28);color:#eff6ff}
+#favtoggle{background:rgba(245,166,35,.14);color:#ffd073;border:1px solid rgba(245,166,35,.45);font-weight:600}
+#favtoggle:hover:not(:disabled){background:rgba(245,166,35,.26)}
+#sb-clear,#sb-logout{background:rgba(255,102,120,.14);color:#ff9aa6;border:1px solid rgba(255,102,120,.42)}
+#sb-clear:hover:not(:disabled),#sb-logout:hover:not(:disabled){background:rgba(255,102,120,.26);color:#ffe4e8}
+#admin-online-projects .refresh:first-of-type{background:rgba(69,211,154,.18);color:#6ee7b7;border-color:rgba(69,211,154,.5)}
+#admin-online-projects .refresh:last-of-type:not(:first-of-type){background:rgba(255,102,120,.18);color:#fda4af;border-color:rgba(255,102,120,.5)}
+
 </style>
 </head><body><main class="app">
 <header class="top"><div class="brand"><div class="logo">π</div><div><h1>PiMarket Cap</h1><small>Pi ecosystem market tracker</small></div></div><button class="refresh" id="refresh" type="button">↻ Atualizar</button></header>
