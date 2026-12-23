@@ -8,11 +8,1000 @@
 .project-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.project-dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);width:min(560px,94vw);max-height:85vh;overflow:auto;padding:24px}.project-dialog::backdrop{background:#000b}.project-dialog h2{overflow-wrap:anywhere}.project-dialog p{white-space:pre-wrap;overflow-wrap:anywhere}.project-dialog a{color:var(--orange)}.project-dialog .close{float:right}.project-meta{color:var(--muted);font-size:13px;margin:12px 0}button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}a{overflow-wrap:anywhere}.tabs{scrollbar-width:thin}button:disabled{opacity:.55;cursor:not-allowed}@media(max-width:480px){.app{padding:12px 10px 70px}.card{padding:14px}.brand h1{font-size:16px}.tab{padding:10px 12px}.price{font-size:30px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .legal-content{line-height:1.75;max-width:850px}.legal-content h3{color:var(--orange);margin-top:24px}.legal-content a,.footer a{color:var(--orange)}.legal-content p,.legal-content li{color:var(--text)}.legal-content ul{padding-left:22px}.footer-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:15px}.footer-links button{border:0;background:transparent;color:var(--orange);text-decoration:underline;font-size:13px;padding:6px}.legal-muted{color:var(--muted)!important;font-size:13px}
+.pro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.pro-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}.pro-list li{padding:10px 12px;border-radius:12px;background:var(--panel2);font-size:13px;color:var(--text)}.pro-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#2e2313;color:var(--orange);border:1px solid #644819}.pro-badge.active{background:#183327;color:var(--green);border-color:#265943}@media(max-width:720px){.pro-grid{grid-template-columns:1fr}}
 </style>
 </head><body><main class="app">
-<header class="top"><div class="brand"><div class="logo">π</div><div><h1>PiMarket Cap</h1><small>Pi ecosystem market tracker</small></div></div><button class="refresh" id="refresh">↻ Atualizar</button></header>
-<nav class="tabs"><button class="tab active" data-tab="overview">Visão geral</button><button class="tab" data-tab="markets">Mercado</button><button class="tab" data-tab="converter">Conversor</button><button class="tab" data-tab="favorites">Favoritos</button><button class="tab" data-tab="ecosystem">Ecossistema</button><button class="tab" data-tab="news">Notícias</button><button class="tab" data-tab="submit">Enviar projeto</button><button class="tab" data-tab="admin">Central de gestão</button><button class="tab" data-tab="cloud">Conexão online</button><button class="tab" data-tab="about">Sobre e privacidade</button></nav>
+<header class="top"><div class="brand"><div class="logo">π</div><div><h1>PiMarket Cap</h1><small>Pi ecosystem market tracker</small></div></div><button class="refresh" id="refresh" type="button">↻ Atualizar</button></header>
+<nav class="tabs" aria-label="Seções principais">
+  <button class="tab active" type="button" data-tab="overview">Visão geral</button>
+  <button class="tab" type="button" data-tab="markets">Mercado</button>
+  <button class="tab" type="button" data-tab="converter">Conversor</button>
+  <button class="tab" type="button" data-tab="favorites">Favoritos</button>
+  <button class="tab" type="button" data-tab="ecosystem">Ecossistema</button>
+  <button class="tab" type="button" data-tab="news">Notícias</button>
+  <button class="tab" type="button" data-tab="submit">Enviar projeto</button>
+  <button class="tab" type="button" data-tab="admin">Central de gestão</button>
+  <button class="tab" type="button" data-tab="cloud">Conexão online</button>
+  <button class="tab" type="button" data-tab="pro">Plano Pro</button>
+  <button class="tab" type="button" data-tab="about">Sobre e privacidade</button>
+</nav>
 <section id="overview" class="section active">
-<div class="hero"><div class="card pricecard"><div class="coinhead"><div class="pi-icon">π</div><div><h2>Pi Network (PI)</h2><p>Preço de mercado • CoinGecko</p></div></div><div class="price" id="price">Carregando…</div><div class="subprice"><span id="brl">—</span> BRL <span id="change" class="change">—</span></div><div class="error" id="apierror"></div><button class="refresh" id="favtoggle" style="margin-top:12px">☆ Adicionar PI aos favoritos</button></div>
+<div class="hero"><div class="card pricecard"><div class="coinhead"><div class="pi-icon">π</div><div><h2>Pi Network (PI)</h2><p>Preço de mercado • CoinGecko</p></div></div><div class="price" id="price">Carregando…</div><div class="subprice"><span id="brl">—</span> BRL <span id="change" class="change">—</span></div><div class="error" id="apierror"></div><button class="refresh" id="favtoggle" type="button" style="margin-top:12px">☆ Adicionar PI aos favoritos</button></div>
 <div class="card stats"><div class="stat"><span>Market cap</span><b id="marketcap">—</b></div><div class="stat"><span>Volume 24h</span><b id="volume">—</b></div><div class="stat"><span>Oferta circulante</span><b id="circulating">—</b></div><div class="stat"><span>Máxima histórica</span><b id="ath">—</b></div></div></div>
-<div class="card chartcard"><div class="charttop"><strong>Histórico de preço</strong><div class="periods"><button class="period active" data-days="1">24h</button><button class="period" data-days="7">7d</button><button clas
+<div class="card chartcard"><div class="charttop"><strong>Histórico de preço</strong><div class="periods"><button class="period active" type="button" data-days="1">24h</button><button class="period" type="button" data-days="7">7d</button><button class="period" type="button" data-days="30">30d</button><button class="period" type="button" data-days="90">90d</button></div></div><canvas id="chart" width="900" height="280"></canvas><div class="subprice" id="chartcaption">Dados de preço históricos via CoinGecko.</div></div>
+<div class="metrics"><div class="card metric"><div class="label">Preço PI/USD</div><div class="value" id="usdsmall">—</div></div><div class="card metric"><div class="label">Preço PI/BRL</div><div class="value" id="brlsmall">—</div></div><div class="card metric"><div class="label">Ranking de mercado</div><div class="value" id="rank">—</div></div><div class="card metric"><div class="label">Atualizado</div><div class="value" id="updated">—</div></div></div>
+</section>
+<section id="markets" class="section"><div class="card"><h2 class="heading">Mercado Pi</h2><p class="subprice">Dados de mercado do ativo Pi Network fornecidos pela CoinGecko.</p><div class="tablewrap"><table class="table"><thead><tr><th>Ativo</th><th>Preço (USD)</th><th>24h</th><th>Market cap</th><th>Volume 24h</th></tr></thead><tbody id="marketrow"><tr><td>Pi Network (PI)</td><td id="mprice">—</td><td id="mchange">—</td><td id="mcap">—</td><td id="mvol">—</td></tr></tbody></table></div><div class="notice">O ranking inicial exibe PI. Tokens comunitários e projetos do ecossistema Pi não são incluídos sem fontes verificáveis de preço/liquidez.</div></div></section>
+<section id="converter" class="section"><div class="card"><h2 class="heading">Conversor PI</h2><div class="converter"><div class="field"><label for="piamount">Quantidade de PI</label><input id="piamount" type="number" min="0" step="any" value="1"></div><div class="field"><label for="currency">Moeda</label><select id="currency"><option value="brl">Real (BRL)</option><option value="usd">Dólar (USD)</option></select></div></div><div class="resultbox"><div class="subprice">Valor convertido</div><h2 id="convertresult">—</h2><small class="subprice" id="conversionnote">Cotação de mercado atual.</small></div></div></section>
+<section id="favorites" class="section"><div class="card"><h2 class="heading">Seus favoritos</h2><p class="subprice">PI e projetos favoritos são salvos apenas neste navegador.</p><div id="favoriteslist"><div class="item"><h3>Pi Network (PI)</h3><p>Use ☆ no painel principal para salvar o ativo.</p></div></div></div></section>
+<section id="ecosystem" class="section"><h2 class="heading">Diretório público • Ecossistema Pi</h2><div class="card" style="margin-bottom:12px"><div class="converter"><div class="field"><label for="directorysearch">Pesquisar projetos</label><input id="directorysearch" type="search" placeholder="Nome, descrição ou serviço"></div><div class="field"><label for="directoryfilter">Categoria</label><select id="directoryfilter"><option value="all">Todas as categorias</option><option value="apps">Apps Pi</option><option value="commerce">Comércio</option><option value="tools">Ferramentas</option><option value="developers">Desenvolvedores</option></select></div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px"><small class="subprice" id="directorycount" role="status">Aguardando conexão Supabase…</small><button class="refresh" id="directory-refresh" type="button">↻ Atualizar diretório</button></div></div><div class="notice">Somente projetos com status aprovado são exibidos. A aprovação é uma decisão de moderação, não uma certificação de segurança, autenticidade ou vínculo oficial com a Pi Network.</div><div class="directory" id="directorycards"><p class="subprice">Conecte o Supabase para carregar projetos aprovados.</p></div></section>
+<section id="submit" class="section"><div class="card"><h2 class="heading">Divulgue seu projeto ou comércio Pi</h2><p class="subprice">Envie os dados para avaliação. Envios exigem conexão Supabase e login. Cada envio será confirmado pela leitura do registro no banco.</p><form id="projectform"><div class="converter"><div class="field"><label for="projectname">Nome do projeto / loja</label><input id="projectname" required maxlength="70" placeholder="Ex.: Minha Loja Pi"></div><div class="field"><label for="projectcategory">Categoria</label><select id="projectcategory"><option>Aplicativo Pi</option><option>Loja / Comércio</option><option>Serviço</option><option>Ferramenta</option><option>Comunidade</option></select></div><div class="field"><label for="projecturl">Site ou link público</label><input id="projecturl" type="url" placeholder="https://..."></div><div class="field"><label for="projectcontact">Contato (opcional)</label><input id="projectcontact" maxlength="100" placeholder="E-mail ou rede social"></div></div><div class="field" style="margin-top:12px"><label for="projectdesc">Descrição</label><input id="projectdesc" required maxlength="240" placeholder="Explique o que o projeto oferece"></div><button class="refresh" type="submit" style="margin-top:14px">Enviar para avaliação</button><div id="projectfeedback" class="notice" style="display:none"></div></form></div><div class="card" style="margin-top:14px"><h2 class="heading">Projetos públicos aprovados</h2><div id="submittedprojects"><p class="subprice">Nenhum envio por enquanto.</p></div></div></section>
+<section id="news" class="section"><div class="card"><h2 class="heading">Notícias e atualizações</h2><p class="subprice">Feed oficial da Pi Network. Se o feed não carregar, use o link oficial.</p><button class="refresh" id="loadnews" type="button">↻ Carregar notícias</button><div id="newslist"><div class="notice">Clique em “Carregar notícias” para buscar atualizações.</div></div><p><a href="https://minepi.com/blog/" target="_blank" rel="noopener noreferrer" style="color:var(--orange)">Abrir blog oficial Pi Network ↗</a></p></div></section>
+<section id="admin" class="section">
+ <h2 class="heading">Painel administrativo • PiMarket Cap</h2>
+ <div class="notice">Acesso restrito a contas com função <b>admin</b> ou <b>moderator</b> no Supabase. As decisões são validadas pelo servidor; a interface não concede permissões.</div>
+ <div class="card">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3>Fila de moderação</h3><button class="refresh" id="admin-load" type="button">↻ Carregar projetos</button></div>
+ <p id="admin-online-status" class="subprice" role="status">Faça login na aba Conexão online e carregue os projetos.</p>
+ <div class="metrics" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px">
+ <div class="card metric"><div class="label">Pendentes</div><div class="value" id="mod-pending">—</div></div>
+ <div class="card metric"><div class="label">Aprovados</div><div class="value" id="mod-approved">—</div></div>
+ <div class="card metric"><div class="label">Rejeitados</div><div class="value" id="mod-rejected">—</div></div></div>
+ <div id="admin-online-projects" class="directory" style="grid-template-columns:1fr"><p class="subprice">Nenhum dado administrativo carregado.</p></div>
+ </div>
+ <p class="subprice" style="margin-top:12px">Ao aprovar, o projeto passa a ser visível publicamente. Confira os dados e links antes da decisão. O histórico de moderação fica salvo no banco.</p>
+</section>
+<section id="cloud" class="section">
+  <div class="card">
+    <h2 class="heading">Conexão online • Supabase</h2>
+    <p class="subprice">Conecte seu projeto Supabase para compartilhar cadastros entre todos os visitantes.</p>
+    <div class="notice">Use somente a URL do projeto e a chave pública publishable/anon. Nunca coloque a chave service_role neste aplicativo.</div>
+    <div class="converter">
+      <div class="field"><label for="sb-url">Supabase Project URL</label><input id="sb-url" type="url" placeholder="https://seu-projeto.supabase.co"></div>
+      <div class="field"><label for="sb-key">Chave pública (anon / publishable)</label><input id="sb-key" type="password" placeholder="sb_publishable_... ou chave anon"></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="refresh" id="sb-save" type="button">Salvar e conectar</button>
+      <button class="refresh" id="sb-test" type="button">Testar conexão</button>
+      <button class="refresh" id="sb-clear" type="button">Desconectar</button>
+    </div>
+    <p id="sb-status" class="subprice" style="margin-top:12px">Ainda não conectado.</p>
+    <hr style="border-color:var(--line);margin:18px 0">
+    <h3>Conta da comunidade</h3>
+    <div class="converter">
+      <div class="field"><label for="sb-email">E-mail</label><input id="sb-email" type="email" autocomplete="email" placeholder="voce@email.com"></div>
+      <div class="field"><label for="sb-password">Senha</label><input id="sb-password" type="password" autocomplete="current-password" placeholder="Mínimo 8 caracteres"></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="refresh" id="sb-signup" type="button">Criar conta</button>
+      <button class="refresh" id="sb-login" type="button">Entrar</button>
+      <button class="refresh" id="sb-logout" type="button">Sair</button>
+    </div>
+    <p id="sb-auth-status" class="subprice" style="margin-top:12px">Não autenticado.</p>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h3>Como ativar</h3>
+    <ol class="subprice" style="line-height:1.8">
+      <li>Crie um projeto em <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer" style="color:var(--orange)">supabase.com</a>.</li>
+      <li>No SQL Editor, execute o arquivo de esquema fornecido junto com esta versão.</li>
+      <li>Em Project Settings → API, copie Project URL e a chave pública.</li>
+      <li>Cole os dois campos acima e clique em “Salvar e conectar”.</li>
+      <li>Configure a URL de redirecionamento de autenticação para o endereço publicado do PiMarket Cap.</li>
+    </ol>
+  </div>
+</section>
+<section id="about" class="section"><div class="card"><h2 class="heading">Sobre o PiMarket Cap</h2><p>Plataforma independente para acompanhar dados públicos de mercado da Pi Network e descobrir projetos enviados pela comunidade e aprovados pela moderação. Não possui vínculo oficial com a Pi Network ou a CoinGecko.</p><h3>Privacidade e dados</h3><p>Ao criar uma conta, o serviço de autenticação Supabase processa o e-mail e os dados necessários à autenticação. Ao enviar um projeto, armazenamos o nome, categoria, descrição, link, contato informado e identificador da conta no Supabase para análise e publicação dos campos públicos após aprovação.</p><p>Favoritos e configuração pública de conexão são armazenados neste navegador. Dados de preço são obtidos de serviços externos; esses fornecedores podem receber dados técnicos da conexão, conforme suas políticas. Não insira informações pessoais sensíveis nas descrições públicas.</p><p>Para solicitar correção ou remoção de um projeto, escreva para carlos.santana266@gmail.com. Consulte a Política de Privacidade e os Termos de Uso no rodapé.</p><h3>Aviso sobre dados financeiros</h3><p>As cotações são informativas, podem sofrer atrasos e não constituem recomendação de investimento. A aprovação de um projeto não representa garantia de segurança, legitimidade ou endosso.</p><h3>Diagnóstico de publicação</h3><p id="launch-diagnostics" class="subprice" role="status">Clique para verificar as condições do navegador.</p><button class="refresh" id="launch-check" type="button">Verificar ambiente</button></div></section>
+<section id="privacy" class="section"><article class="card legal-content"><h2 class="heading">Política de Privacidade</h2><p class="legal-muted">Última atualização: 23 de dezembro de 2026 · PiMarket Cap V11</p>
+<h3>1. Responsável</h3><p>O responsável pelo tratamento de dados pessoais no PiMarket Cap é <strong>Carlos Alberto de Oliveira Santana</strong>, pessoa física. Contato: <a href="mailto:carlos.santana266@gmail.com">carlos.santana266@gmail.com</a>.</p>
+<h3>2. Quais dados são tratados</h3><p>Para criar uma conta e autenticar usuários, a plataforma utiliza e-mail, identificador da conta e dados técnicos necessários ao funcionamento da autenticação via Supabase. Quando um usuário envia um projeto, podem ser armazenados nome, categoria, descrição, endereço do site, contato informado, identificador do autor, situação da análise e informações de moderação.</p><p>Os favoritos e a configuração pública de conexão Supabase são armazenados no navegador utilizado, por meio de armazenamento local. A plataforma também consulta serviços externos para cotações e notícias, que podem receber dados técnicos de conexão.</p>
+<h3>3. Finalidades e bases legais</h3><p>Os dados são utilizados para manter o cadastro e o acesso à plataforma, receber e moderar projetos, publicar informações aprovadas, prevenir abusos e atender solicitações. As bases legais pertinentes da LGPD dependem da operação específica e devem ser confirmadas antes do lançamento.</p>
+<h3>4. Publicação e compartilhamento</h3><p>Dados de projetos aprovados, incluindo contatos que o autor optar por fornecer para divulgação, podem ser exibidos publicamente. Informações de autenticação e dados de administração não devem ser divulgados no diretório. Supabase e Netlify fornecem infraestrutura técnica; CoinGecko e fontes de notícias fornecem conteúdo externo.</p>
+<h3>5. Segurança e conservação</h3><p>Utilizamos mecanismos de autenticação, controle de acesso e políticas de segurança no banco de dados. Nenhum sistema é inteiramente livre de riscos. Os critérios e prazos específicos de retenção, exclusão e cópias de segurança devem ser documentados e confirmados antes do lançamento.</p>
+<h3>6. Direitos do titular</h3><p>O titular pode solicitar informações, acesso, correção, exclusão quando cabível e demais direitos previstos na LGPD pelo e-mail <a href="mailto:carlos.santana266@gmail.com">carlos.santana266@gmail.com</a>. As solicitações serão avaliadas conforme a legislação aplicável.</p>
+<h3>7. Atualizações</h3><p>Esta política pode ser alterada para refletir mudanças na plataforma ou nas práticas de tratamento. A data de atualização será indicada nesta página.</p>
+<h3>8. Independência</h3><p>O PiMarket Cap é uma iniciativa independente e não possui vínculo oficial com a Pi Network ou com os provedores de dados utilizados.</p>
+</article></section>
+<section id="terms" class="section"><article class="card legal-content"><h2 class="heading">Termos de Uso</h2><p class="legal-muted">Última atualização: 23 de dezembro de 2026 · PiMarket Cap V11</p>
+<h3>1. Objetivo</h3><p>O PiMarket Cap é uma plataforma independente de consulta a informações de mercado e descoberta de projetos relacionados ao ecossistema Pi Network.</p>
+<h3>2. Contas e envios</h3><p>Para enviar projetos, é necessário autenticar-se. O usuário deve fornecer informações verdadeiras e não publicar conteúdo ilícito, enganoso, ofensivo, que infrinja direitos de terceiros ou que exponha dados pessoais sem fundamento adequado.</p>
+<h3>3. Moderação</h3><p>Projetos enviados podem ser aprovados ou rejeitados. A aprovação significa apenas que passaram por análise editorial da plataforma; não constitui auditoria técnica, certificação de segurança, recomendação ou endosso.</p>
+<h3>4. Dados de mercado</h3><p>Preços, taxas de conversão e notícias dependem de fontes externas, podendo estar incompletos, desatualizados ou indisponíveis. O conteúdo é informativo e não constitui aconselhamento financeiro ou recomendação de investimento.</p>
+<h3>5. Links externos</h3><p>Projetos cadastrados e fontes de notícias podem direcionar a sites de terceiros, pelos quais o PiMarket Cap não é responsável. O usuário deve avaliar riscos antes de compartilhar dados ou realizar transações.</p>
+<h3>6. Uso adequado</h3><p>É proibido tentar contornar controles de acesso, explorar vulnerabilidades, enviar spam ou prejudicar a operação da plataforma.</p>
+<h3>7. Contato e alterações</h3><p>Dúvidas e solicitações podem ser enviadas a <a href="mailto:carlos.santana266@gmail.com">carlos.santana266@gmail.com</a>. Estes termos poderão ser atualizados, com indicação da data de revisão.</p>
+<h3>8. Não afiliação</h3><p>O PiMarket Cap não é um serviço oficial da Pi Network nem da CoinGecko.</p>
+</article></section>
+<section id="contact" class="section"><article class="card legal-content"><h2 class="heading">Contato e suporte</h2><p>Para suporte, dúvidas sobre projetos, pedidos de correção ou exclusão e solicitações de privacidade, entre em contato com o responsável pela plataforma.</p><p><strong>Responsável:</strong> Carlos Alberto de Oliveira Santana</p><p><strong>E-mail:</strong> <a href="mailto:carlos.santana266@gmail.com">carlos.santana266@gmail.com</a></p><p><a href="mailto:carlos.santana266@gmail.com?subject=Contato%20PiMarket%20Cap">Enviar e-mail ao suporte</a></p><p class="legal-muted">O atendimento é realizado por e-mail. Não envie senhas, códigos de autenticação ou chaves privadas.</p></article></section>
+
+<section id="pro" class="section">
+  <div class="pro-grid">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <h2 class="heading" style="margin:0">PiMarket Cap Pro</h2>
+        <span class="pro-badge" id="pro-badge">Plano Gratuito</span>
+      </div>
+      <p class="subprice">Recursos avançados para acompanhar o ecossistema Pi e apoiar a plataforma via pagamento com Pi SDK.</p>
+      <ul class="pro-list">
+        <li>✓ Lista de favoritos e projetos salvos com organização local</li>
+        <li>✓ Exportação de favoritos e preferências em JSON</li>
+        <li>✓ Prioridade visual e selo de apoiador na conta conectada</li>
+        <li>✓ Acesso antecipado a filtros de mercado e diagnóstico</li>
+      </ul>
+      <div class="converter" style="margin-top:14px">
+        <div class="field">
+          <label for="pi-plan-select">Plano / valor em PI</label>
+          <select id="pi-plan-select">
+            <option value="pro_monthly:5">Pro Mensal — 5 PI</option>
+            <option value="pro_supporter:10">Apoiador — 10 PI</option>
+            <option value="pro_annual:45">Pro Anual — 45 PI</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pi-sandbox-mode">Ambiente Pi SDK</label>
+          <select id="pi-sandbox-mode">
+            <option value="true">Sandbox (testes Develop)</option>
+            <option value="false">Produção (Mainnet)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label for="pi-verify-endpoint">Endpoint backend / Edge Function de verificação (opcional)</label>
+        <input id="pi-verify-endpoint" type="url" placeholder="https://seu-projeto.supabase.co/functions/v1/pi-payment">
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <button class="refresh" id="pi-pay-pro" type="button">π Pagar com Pi</button>
+        <button class="refresh" id="pro-export-btn" type="button">Exportar dados (JSON)</button>
+        <button class="refresh" id="pro-save-cfg" type="button">Salvar configuração Pro</button>
+      </div>
+      <p id="pro-status" class="subprice" role="status" style="margin-top:12px">Status: Gratuito. Faça login no Supabase para vincular sua conta.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Segurança e ativação do Pro</h3>
+      <div class="notice">Nunca coloque a <strong>Pi API Key</strong> secreta no <code>index.html</code>. A aprovação e conclusão do pagamento (<code>approve</code> e <code>complete</code>) devem rodar no seu backend ou Supabase Edge Function.</div>
+      <p class="subprice" style="line-height:1.7">1. Em <strong>Conexão online</strong>, conecte o Supabase e entre na sua conta.<br>2. Abra este app no <strong>Pi Browser</strong> para autorizar o escopo <code>payments</code>.<br>3. Se um endpoint de verificação estiver configurado, o app envia <code>paymentId</code> e <code>txid</code> para confirmação no servidor.</p>
+      <p id="pro-last-tx" class="subprice" style="margin-top:10px">Última transação: nenhuma registrada.</p>
+    </div>
+  </div>
+</section>
+
+<dialog id="project-dialog" class="project-dialog" aria-labelledby="project-dialog-title"><button id="project-dialog-close" class="refresh close" type="button" aria-label="Fechar detalhes">✕</button><div id="project-dialog-content"></div></dialog>
+
+<footer class="footer"><div class="footer-links"><button type="button" data-legal="privacy">Política de Privacidade</button><button type="button" data-legal="terms">Termos de Uso</button><button type="button" data-legal="contact">Contato</button></div>PiMarket Cap V11 • The Pi Ecosystem Market • Projeto independente, não afiliado oficialmente à Pi Network ou CoinGecko.<br>Dados de mercado dependem da disponibilidade das APIs públicas. Projetos enviados precisam de verificação antes de publicação.</footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const API = 'https://api.coingecko.com/api/v3';
+  let market = null, usdbrl = null, prices = [];
+  let publicProjects = [];
+  let sbClient = null;
+  let sbAuthSubscribed = false;
+  const SB_CONFIG_KEY = 'pimc_supabase_public_config';
+  const PROJECT_FAV_KEY = 'pimc_project_favorites_v9';
+  const categoryNames = { apps: 'Aplicativos Pi', commerce: 'Comércio', tools: 'Ferramentas', developers: 'Desenvolvedores' };
+
+  const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeURL = u => {
+    try { const url = new URL(String(u || '')); return url.protocol === 'https:' ? url.href : '#'; }
+    catch { return '#'; }
+  };
+  const fmtUSD = n => Number.isFinite(n) ? n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: n < 1 ? 6 : 2 }) : '—';
+  const fmtBRL = n => Number.isFinite(n) ? n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: n < 1 ? 6 : 2 }) : '—';
+  const fmtCompact = n => Number.isFinite(n) ? n.toLocaleString('pt-BR', { notation: 'compact', maximumFractionDigits: 2 }) : '—';
+
+  function setActiveSection(targetId) {
+    if (!targetId || !$(targetId)) return;
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === targetId));
+    document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === targetId));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (targetId === 'admin' && typeof loadAdminProjects === 'function') loadAdminProjects();
+    if (targetId === 'ecosystem' && typeof sbLoadProjects === 'function') sbLoadProjects();
+  }
+
+  function bindTabsAndLegal() {
+    document.querySelectorAll('.tab').forEach(b => {
+      b.addEventListener('click', () => setActiveSection(b.dataset.tab));
+    });
+    document.querySelectorAll('[data-legal]').forEach(btn => {
+      btn.addEventListener('click', () => setActiveSection(btn.dataset.legal));
+    });
+  }
+
+  function setChange(el, n) {
+    if (!el) return;
+    el.textContent = Number.isFinite(n) ? `${n >= 0 ? '▲' : '▼'} ${Math.abs(n).toFixed(2)}%` : '—';
+    el.classList.toggle('down', Number.isFinite(n) && n < 0);
+  }
+
+  async function loadMarket() {
+    const errEl = $('apierror');
+    if (errEl) errEl.textContent = '';
+    try {
+      const r = await fetch(`${API}/coins/markets?vs_currency=usd&ids=pi-network&order=market_cap_desc&per_page=10&page=1&sparkline=false`, { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status === 429 ? 'CoinGecko limitou temporariamente as consultas. Tente novamente em alguns minutos.' : `Falha ao consultar CoinGecko (${r.status}).`);
+      const d = await r.json();
+      if (!Array.isArray(d) || !d.length) throw new Error('Sem dados para PI no momento.');
+      market = d[0];
+      renderMarket();
+    } catch (e) {
+      if (errEl) errEl.textContent = e?.message || 'Falha ao consultar mercado.';
+      if ($('price')?.textContent === 'Carregando…') $('price').textContent = 'Indisponível';
+    }
+  }
+
+  function renderMarket() {
+    if (!market) return;
+    const p = market.current_price, chg = market.price_change_percentage_24h;
+    if ($('price')) $('price').textContent = fmtUSD(p);
+    if ($('brl')) $('brl').textContent = usdbrl ? fmtBRL(p * usdbrl) : 'Cotação BRL carregando';
+    setChange($('change'), chg);
+    if ($('marketcap')) $('marketcap').textContent = fmtCompact(market.market_cap);
+    if ($('volume')) $('volume').textContent = fmtCompact(market.total_volume);
+    if ($('circulating')) $('circulating').textContent = fmtCompact(market.circulating_supply);
+    if ($('ath')) $('ath').textContent = fmtUSD(market.ath);
+    if ($('usdsmall')) $('usdsmall').textContent = fmtUSD(p);
+    if ($('brlsmall')) $('brlsmall').textContent = usdbrl ? fmtBRL(p * usdbrl) : '—';
+    if ($('rank')) $('rank').textContent = market.market_cap_rank ? `#${market.market_cap_rank}` : '—';
+    if ($('updated')) $('updated').textContent = new Date().toLocaleTimeString('pt-BR');
+    if ($('mprice')) $('mprice').textContent = fmtUSD(p);
+    if ($('mchange')) {
+      $('mchange').textContent = `${chg >= 0 ? '▲ ' : '▼ '}${Number(chg || 0).toFixed(2)}%`;
+      $('mchange').className = chg >= 0 ? 'positive' : 'negative';
+    }
+    if ($('mcap')) $('mcap').textContent = fmtCompact(market.market_cap);
+    if ($('mvol')) $('mvol').textContent = fmtCompact(market.total_volume);
+    updateConverter();
+    renderFavs();
+  }
+
+  async function loadChart(days = 1) {
+    const cap = $('chartcaption');
+    if (cap) cap.textContent = 'Buscando histórico…';
+    try {
+      const r = await fetch(`${API}/coins/pi-network/market_chart?vs_currency=usd&days=${days}`, { cache: 'no-store' });
+      if (!r.ok) throw new Error('Não foi possível carregar o histórico agora.');
+      const d = await r.json();
+      prices = Array.isArray(d?.prices) ? d.prices : [];
+      drawChart();
+      if (cap) cap.textContent = `${prices.length} pontos de dados • período de ${days === 1 ? '24 horas' : `${days} dias`} • CoinGecko`;
+    } catch (e) {
+      if (cap) cap.textContent = e?.message || 'Histórico indisponível.';
+      drawChart();
+    }
+  }
+
+  function drawChart() {
+    const c = $('chart');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    const w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+    if (prices.length < 2) {
+      ctx.fillStyle = '#a6a1ad';
+      ctx.font = '16px system-ui';
+      ctx.fillText('Histórico indisponível', 20, 45);
+      return;
+    }
+    const vals = prices.map(x => x[1]);
+    const min = Math.min(...vals), max = Math.max(...vals), pad = 25;
+    ctx.strokeStyle = '#302b37';
+    ctx.lineWidth = 1;
+    for (let i = 1; i <= 4; i++) {
+      const y = pad + (h - pad * 2) * (i / 4);
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+    ctx.strokeStyle = '#f5a623';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    vals.forEach((v, i) => {
+      const x = i * (w / (vals.length - 1));
+      const y = h - pad - ((v - min) / (max - min || 1)) * (h - pad * 2);
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    });
+    ctx.stroke();
+    ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+    ctx.fillStyle = 'rgba(245,166,35,.10)';
+    ctx.fill();
+    ctx.fillStyle = '#aaa3af';
+    ctx.font = '12px system-ui';
+    ctx.fillText(fmtUSD(max), 8, 16);
+    ctx.fillText(fmtUSD(min), 8, h - 8);
+  }
+
+  async function loadFX() {
+    try {
+      const r = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+      if (r.ok) {
+        const d = await r.json();
+        if (d?.rates?.BRL) usdbrl = d.rates.BRL;
+      }
+    } catch {}
+    if (market) renderMarket();
+  }
+
+  function updateConverter() {
+    const amount = Number($('piamount')?.value) || 0;
+    const currency = $('currency')?.value || 'brl';
+    const p = market?.current_price;
+    const resEl = $('convertresult'), noteEl = $('conversionnote');
+    if (!resEl) return;
+    if (!Number.isFinite(p)) {
+      resEl.textContent = 'Aguardando preço…';
+      return;
+    }
+    const val = amount * p * (currency === 'brl' ? (usdbrl || 1) : 1);
+    resEl.textContent = currency === 'brl' ? (usdbrl ? fmtBRL(val) : 'Cotação BRL indisponível') : fmtUSD(val);
+    if (noteEl) noteEl.textContent = `1 PI = ${currency === 'brl' ? (usdbrl ? fmtBRL(p * usdbrl) : 'BRL indisponível') : fmtUSD(p)}`;
+  }
+
+  function getFav() {
+    try { const v = JSON.parse(localStorage.getItem('pimc_favorites') || '[]'); return Array.isArray(v) ? v : []; }
+    catch { return []; }
+  }
+  function togglePiFav() {
+    let fav = getFav();
+    fav = fav.includes('PI') ? fav.filter(x => x !== 'PI') : [...fav, 'PI'];
+    localStorage.setItem('pimc_favorites', JSON.stringify(fav));
+    renderFavs();
+  }
+
+  function getProjectFavs() {
+    try { const v = JSON.parse(localStorage.getItem(PROJECT_FAV_KEY) || '[]'); return Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; }
+    catch { return []; }
+  }
+  function isProjectFav(id) { return getProjectFavs().includes(id); }
+  function toggleProjectFav(id) {
+    const f = getProjectFavs();
+    localStorage.setItem(PROJECT_FAV_KEY, JSON.stringify(f.includes(id) ? f.filter(x => x !== id) : [...f, id]));
+    filterDirectory();
+    renderFavs();
+    const dialog = $('project-dialog');
+    if (dialog?.open) showProjectDetail(id, false);
+  }
+  function projectButton(text, handler) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'refresh';
+    b.textContent = text;
+    b.addEventListener('click', handler);
+    return b;
+  }
+
+  function renderFavs() {
+    const saved = getFav();
+    const favToggle = $('favtoggle');
+    if (favToggle) favToggle.textContent = saved.includes('PI') ? '★ PI salvo nos favoritos (remover)' : '☆ Adicionar PI aos favoritos';
+    const box = $('favoriteslist');
+    if (!box) return;
+    box.replaceChildren();
+    if (saved.includes('PI')) {
+      const pi = document.createElement('article');
+      pi.className = 'item';
+      const h = document.createElement('h3'); h.textContent = 'π Pi Network (PI)'; pi.append(h);
+      const p = document.createElement('p');
+      p.textContent = `Preço: ${market ? fmtUSD(market.current_price) : '—'}${usdbrl && market ? ` • ${fmtBRL(market.current_price * usdbrl)}` : ''}`;
+      pi.append(p);
+      pi.append(projectButton('Remover PI', togglePiFav));
+      box.append(pi);
+    }
+    for (const id of getProjectFavs()) {
+      const proj = publicProjects.find(x => x.id === id);
+      if (!proj) continue;
+      const article = document.createElement('article');
+      article.className = 'item';
+      article.style.marginTop = '10px';
+      const h = document.createElement('h3'); h.textContent = proj.name; article.append(h);
+      article.append(projectButton('Ver detalhes', () => showProjectDetail(id)));
+      article.append(projectButton('Remover favorito', () => toggleProjectFav(id)));
+      box.append(article);
+    }
+    if (!box.children.length) {
+      const p = document.createElement('p');
+      p.className = 'subprice';
+      p.textContent = 'Nenhum favorito salvo ou projeto aprovado disponível.';
+      box.append(p);
+    }
+  }
+
+  async function loadNews() {
+    const box = $('newslist');
+    if (!box) return;
+    box.innerHTML = '<div class="notice">Buscando feed oficial…</div>';
+    try {
+      const url = 'https://minepi.com/blog/feed/';
+      const endpoint = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(url)}`;
+      const r = await fetch(endpoint);
+      if (!r.ok) throw new Error('Não foi possível acessar o feed agora.');
+      const d = await r.json();
+      if (!d.items?.length) throw new Error('Feed sem artigos disponíveis.');
+      box.innerHTML = d.items.slice(0, 8).map(item => `<article class="item" style="margin:10px 0"><h3>${escapeHTML(item.title || 'Atualização Pi Network')}</h3><p>${escapeHTML((item.description || '').replace(/<[^>]*>/g, '').slice(0, 230))}</p><a href="${safeURL(item.link)}" target="_blank" rel="noopener noreferrer" style="color:var(--orange)">Ler publicação ↗</a><small style="display:block;color:var(--muted);margin-top:8px">${item.pubDate ? new Date(item.pubDate).toLocaleDateString('pt-BR') : ''}</small></article>`).join('');
+    } catch (e) {
+      box.innerHTML = `<div class="notice">${escapeHTML(e?.message || 'Falha no feed')}. Veja o <a href="https://minepi.com/blog/" target="_blank" rel="noopener noreferrer" style="color:var(--orange)">blog oficial Pi Network</a>.</div>`;
+    }
+  }
+
+  function getSubmissions() {
+    try { return JSON.parse(localStorage.getItem('pimc_submissions') || '[]'); }
+    catch { return []; }
+  }
+  function renderSubmissions() {
+    const box = $('submittedprojects');
+    if (!box || publicProjects.length) return;
+    const items = getSubmissions();
+    box.innerHTML = items.length ? items.map(x => `<article class="item" style="margin:9px 0"><span class="pill">${escapeHTML(x.category)} • Pendente de revisão</span><h3 style="margin-top:9px">${escapeHTML(x.name)}</h3><p>${escapeHTML(x.description)}</p>${x.url ? `<a href="${safeURL(x.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--orange)">Abrir link ↗</a>` : ''}<small style="display:block;color:var(--muted);margin-top:7px">${new Date(x.createdAt).toLocaleString('pt-BR')}</small></article>`).join('') : '<p class="subprice">Nenhum envio por enquanto.</p>';
+  }
+
+  function filterDirectory() {
+    const q = ($('directorysearch')?.value || '').toLocaleLowerCase('pt-BR').trim();
+    const cat = $('directoryfilter')?.value || 'all';
+    const matches = publicProjects.filter(p => (cat === 'all' || p.category === cat) && (!q || [p.name, p.description, p.category].some(x => String(x || '').toLocaleLowerCase('pt-BR').includes(q))));
+    const box = $('directorycards');
+    if (!box) return;
+    box.replaceChildren();
+    if ($('directorycount')) $('directorycount').textContent = `${matches.length} de ${publicProjects.length} projeto(s) aprovado(s)`;
+    if (!matches.length) {
+      const el = document.createElement('p');
+      el.className = 'subprice';
+      el.textContent = publicProjects.length ? 'Nenhum projeto corresponde à pesquisa.' : 'Nenhum projeto aprovado encontrado.';
+      box.append(el);
+      return;
+    }
+    for (const p of matches) {
+      const article = document.createElement('article');
+      article.className = 'item';
+      const pill = document.createElement('span'); pill.className = 'pill'; pill.textContent = categoryNames[p.category] || p.category; article.append(pill);
+      const h = document.createElement('h3'); h.style.marginTop = '10px'; h.textContent = p.name; article.append(h);
+      const desc = document.createElement('p'); desc.textContent = p.description || ''; article.append(desc);
+      const url = safeURL(p.url);
+      if (url !== '#') {
+        const link = document.createElement('a'); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.style.color = 'var(--orange)'; link.textContent = 'Visitar projeto ↗'; article.append(link);
+      }
+      const actions = document.createElement('div');
+      actions.className = 'project-actions';
+      actions.append(projectButton('Ver detalhes', () => showProjectDetail(p.id)));
+      actions.append(projectButton(isProjectFav(p.id) ? '★ Salvo' : '☆ Favoritar', () => toggleProjectFav(p.id)));
+      article.append(actions);
+      box.append(article);
+    }
+  }
+
+  function showProjectDetail(id, changeHash = true) {
+    const p = publicProjects.find(x => x.id === id);
+    if (!p || (p.status && p.status !== 'approved')) return;
+    const d = $('project-dialog'), c = $('project-dialog-content');
+    if (!d || !c) return;
+    c.replaceChildren();
+    const pill = document.createElement('span'); pill.className = 'pill'; pill.textContent = categoryNames[p.category] || p.category; c.append(pill);
+    const h = document.createElement('h2'); h.id = 'project-dialog-title'; h.textContent = p.name; c.append(h);
+    const desc = document.createElement('p'); desc.textContent = p.description || 'Sem descrição'; c.append(desc);
+    const meta = document.createElement('p'); meta.className = 'project-meta'; meta.textContent = 'Projeto aprovado para exibição no diretório. A moderação não certifica sua segurança ou autenticidade.'; c.append(meta);
+    const actions = document.createElement('div'); actions.className = 'project-actions';
+    actions.append(projectButton(isProjectFav(id) ? '★ Remover favorito' : '☆ Favoritar projeto', () => toggleProjectFav(id)));
+    const url = safeURL(p.url);
+    if (url !== '#') {
+      const a = document.createElement('a'); a.className = 'refresh'; a.style.display = 'inline-block'; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Visitar site ↗'; actions.append(a);
+    }
+    actions.append(projectButton('Copiar link do projeto', async () => {
+      const link = `${location.href.split('#')[0]}#projeto=${encodeURIComponent(id)}`;
+      try { await navigator.clipboard.writeText(link); meta.textContent = 'Link copiado. O projeto deve continuar aprovado para abrir.'; }
+      catch { meta.textContent = `Link do projeto: ${link}`; }
+    }));
+    c.append(actions);
+    if (!d.open && typeof d.showModal === 'function') d.showModal();
+    if (changeHash) history.replaceState(null, '', `#projeto=${encodeURIComponent(id)}`);
+  }
+
+  function closeProjectDetail() {
+    if ($('project-dialog')?.open) $('project-dialog').close();
+    if (location.hash.startsWith('#projeto=')) history.replaceState(null, '', location.pathname + location.search);
+  }
+  function openProjectHash() {
+    if (!location.hash.startsWith('#projeto=')) return;
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(9)); } catch { return; }
+    if (publicProjects.some(p => p.id === id)) showProjectDetail(id, false);
+  }
+
+  function sbStatus(message, good = false) {
+    const el = $('sb-status');
+    if (el) { el.textContent = message; el.style.color = good ? 'var(--green)' : 'var(--muted)'; }
+  }
+  function sbAuthStatus(message) {
+    const el = $('sb-auth-status');
+    if (el) el.textContent = message;
+  }
+  function ensureSupabaseSdk() {
+    return new Promise(resolve => {
+      if (window.supabase?.createClient) return resolve(true);
+      const existing = document.querySelector('script[data-sb-sdk]');
+      if (existing) {
+        existing.addEventListener('load', () => resolve(!!window.supabase?.createClient), { once: true });
+        existing.addEventListener('error', () => resolve(false), { once: true });
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      s.async = true;
+      s.dataset.sbSdk = '1';
+      s.onload = () => resolve(!!window.supabase?.createClient);
+      s.onerror = () => resolve(false);
+      document.body.appendChild(s);
+    });
+  }
+  async function sbInit() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(SB_CONFIG_KEY) || 'null'); } catch {}
+    if (!saved?.url || !saved?.key) return;
+    if ($('sb-url')) $('sb-url').value = saved.url;
+    if ($('sb-key')) $('sb-key').value = saved.key;
+    const ok = await ensureSupabaseSdk();
+    if (!ok) { sbStatus('Biblioteca Supabase não carregou (rede/CDN bloqueado).'); return; }
+    try {
+      sbClient = window.supabase.createClient(saved.url, saved.key);
+      sbStatus('Configuração carregada. Verificando conexão…');
+      await sbTest();
+      await sbRefreshSession();
+    } catch (e) { sbStatus(`Não foi possível inicializar: ${e.message}`); }
+  }
+  async function sbSave() {
+    const url = ($('sb-url')?.value || '').trim().replace(/\/+$/, '');
+    const key = ($('sb-key')?.value || '').trim();
+    if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url) || !key) { sbStatus('Informe uma URL Supabase válida e a chave pública.'); return; }
+    localStorage.setItem(SB_CONFIG_KEY, JSON.stringify({ url, key }));
+    const ok = await ensureSupabaseSdk();
+    if (!ok) { sbStatus('Biblioteca Supabase não carregou. Verifique a internet ou bloqueio do CDN.'); return; }
+    try { sbClient = window.supabase.createClient(url, key); await sbTest(); await sbRefreshSession(); }
+    catch (e) { sbStatus(`Erro ao inicializar Supabase: ${e.message}`); }
+  }
+  async function sbTest() {
+    if (!sbClient) { sbStatus('Configure a URL e a chave pública primeiro.'); return; }
+    try {
+      const { error } = await sbClient.from('community_projects').select('id', { head: true, count: 'exact' }).limit(1);
+      if (error) throw error;
+      sbStatus('Conexão funcionando. Banco de dados acessível.', true);
+      await sbLoadProjects();
+    } catch (e) { sbStatus(`Conexão iniciada, mas a consulta falhou: ${e.message || 'verifique se executou o SQL e as políticas RLS.'}`); }
+  }
+  async function sbRefreshSession() {
+    if (!sbClient) return;
+    const { data: { session } } = await sbClient.auth.getSession();
+    sbAuthStatus(session?.user ? `Conectado como ${session.user.email}` : 'Não autenticado.');
+    if (!sbAuthSubscribed) {
+      sbAuthSubscribed = true;
+      sbClient.auth.onAuthStateChange((_event, s) => sbAuthStatus(s?.user ? `Conectado como ${s.user.email}` : 'Não autenticado.'));
+    }
+  }
+  async function sbSignup() {
+    if (!sbClient) { sbAuthStatus('Configure o Supabase primeiro.'); return; }
+    const email = ($('sb-email')?.value || '').trim(), password = $('sb-password')?.value || '';
+    if (password.length < 8) { sbAuthStatus('Use uma senha com pelo menos 8 caracteres.'); return; }
+    const { error } = await sbClient.auth.signUp({ email, password });
+    sbAuthStatus(error ? `Erro: ${error.message}` : 'Cadastro enviado. Confira seu e-mail se a confirmação estiver ativada.');
+  }
+  async function sbLogin() {
+    if (!sbClient) { sbAuthStatus('Configure o Supabase primeiro.'); return; }
+    const email = ($('sb-email')?.value || '').trim(), password = $('sb-password')?.value || '';
+    const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+    sbAuthStatus(error ? `Erro: ${error.message}` : `Bem-vindo, ${data.user.email}`);
+  }
+  async function sbLogout() {
+    if (!sbClient) return;
+    const { error } = await sbClient.auth.signOut();
+    sbAuthStatus(error ? `Erro: ${error.message}` : 'Você saiu da conta.');
+  }
+  async function sbLoadProjects() {
+    const count = $('directorycount');
+    if (!sbClient) { publicProjects = []; filterDirectory(); if (count) count.textContent = 'Conecte o Supabase para carregar o diretório.'; return; }
+    if (count) count.textContent = 'Carregando projetos aprovados…';
+    const { data, error } = await sbClient.from('community_projects')
+      .select('id,name,category,url,description,created_at')
+      .eq('status', 'approved').order('created_at', { ascending: false }).limit(500);
+    if (error) { if (count) count.textContent = `Erro ao consultar projetos: ${error.message}`; return; }
+    publicProjects = data || [];
+    filterDirectory();
+    renderFavs();
+    openProjectHash();
+    const box = $('submittedprojects');
+    if (!box) return;
+    box.replaceChildren();
+    if (!publicProjects.length) {
+      const p = document.createElement('p'); p.className = 'subprice'; p.textContent = 'Nenhum projeto aprovado por enquanto.'; box.append(p); return;
+    }
+    for (const p of publicProjects) {
+      const article = document.createElement('article'); article.className = 'item'; article.style.margin = '9px 0';
+      const h = document.createElement('h3'); h.textContent = p.name; article.append(h);
+      const desc = document.createElement('p'); desc.textContent = p.description || ''; article.append(desc);
+      const url = safeURL(p.url);
+      if (url !== '#') {
+        const link = document.createElement('a'); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.style.color = 'var(--orange)'; link.textContent = 'Abrir link ↗'; article.append(link);
+      }
+      box.append(article);
+    }
+  }
+  async function sbSubmitProject(item) {
+    const feedback = $('projectfeedback');
+    if (!sbClient) { feedback.textContent = 'Não enviado: configure e teste a conexão Supabase na aba Conexão online. Nenhum dado foi salvo localmente.'; return false; }
+    const { data: authData, error: authError } = await sbClient.auth.getUser();
+    if (authError || !authData?.user) { feedback.textContent = `Não enviado: faça login novamente. ${authError?.message || 'Sessão ausente.'}`; return false; }
+    const user = authData.user;
+    const category = ({ 'Aplicativo Pi': 'apps', 'Loja / Comércio': 'commerce', 'Serviço': 'commerce', 'Ferramenta': 'tools', 'Comunidade': 'developers' })[item.category];
+    if (!category) { feedback.textContent = 'Categoria inválida.'; return false; }
+    if (item.description.length < 10) { feedback.textContent = 'Descrição deve ter pelo menos 10 caracteres.'; return false; }
+    const payload = { owner_id: user.id, name: item.name, category, url: item.url || null, contact: item.contact || null, description: item.description, status: 'pending' };
+    const { data, error } = await sbClient.from('community_projects').insert(payload).select('id,name,status,owner_id').single();
+    if (error) { feedback.textContent = `Falha ao enviar (${error.code || 'sem código'}): ${error.message}${error.details ? ` — ${error.details}` : ''}`; return false; }
+    if (!data?.id) { feedback.textContent = 'Não foi possível confirmar a gravação: resposta sem ID.'; return false; }
+    const { data: verified, error: verifyError } = await sbClient.from('community_projects').select('id,status').eq('id', data.id).eq('owner_id', user.id).maybeSingle();
+    if (verifyError || !verified) { feedback.textContent = `Inserção retornou ID ${data.id}, mas a leitura de confirmação falhou: ${verifyError?.message || 'registro não visível'}`; return false; }
+    feedback.textContent = `Gravado e confirmado no Supabase! ID: ${data.id} | Status: ${verified.status}.`;
+    return true;
+  }
+
+  const modStatus = msg => { const el = $('admin-online-status'); if (el) el.textContent = msg; };
+  async function loadAdminProjects() {
+    const list = $('admin-online-projects');
+    if (!sbClient) { modStatus('Configure a conexão Supabase primeiro.'); return; }
+    const { data: { user }, error: userError } = await sbClient.auth.getUser();
+    if (userError || !user) { modStatus('Entre na sua conta em Conexão online antes de acessar o painel.'); return; }
+    modStatus('Carregando fila de moderação…');
+    const { data, error } = await sbClient.rpc('pimc_admin_list_projects');
+    if (error) { modStatus(`Acesso indisponível: ${error.message}. Execute o SQL V7 e confira se sua conta recebeu a função admin.`); return; }
+    const projects = data || [];
+    for (const state of ['pending', 'approved', 'rejected']) {
+      const el = $(`mod-${state}`); if (el) el.textContent = projects.filter(p => p.status === state).length;
+    }
+    modStatus(`Projetos carregados: ${projects.length}.`);
+    if (!list) return;
+    list.replaceChildren();
+    if (!projects.length) { const p = document.createElement('p'); p.className = 'subprice'; p.textContent = 'Nenhum projeto encontrado.'; list.append(p); return; }
+    for (const p of projects) {
+      const article = document.createElement('article'); article.className = 'item';
+      const badge = document.createElement('span'); badge.className = 'pill'; badge.textContent = `${p.status} • ${p.category}`; article.append(badge);
+      const heading = document.createElement('h3'); heading.style.marginTop = '10px'; heading.textContent = p.name; article.append(heading);
+      const description = document.createElement('p'); description.textContent = p.description || ''; article.append(description);
+      if (p.url && /^https:\/\//i.test(p.url)) {
+        const link = document.createElement('a'); link.href = p.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.style.color = 'var(--orange)'; link.textContent = 'Visitar site ↗'; article.append(link);
+      }
+      const date = document.createElement('p'); date.className = 'subprice'; date.textContent = `Enviado em ${new Date(p.created_at).toLocaleString('pt-BR')}`; article.append(date);
+      if (p.status === 'pending') {
+        const actions = document.createElement('div'); actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-top:12px';
+        for (const [decision, label] of [['approved', 'Aprovar'], ['rejected', 'Rejeitar']]) {
+          const button = document.createElement('button'); button.className = 'refresh'; button.type = 'button'; button.textContent = label;
+          button.addEventListener('click', async () => {
+            if (!confirm(`Deseja ${label.toLowerCase()} o projeto "${p.name}"?`)) return;
+            button.disabled = true; modStatus('Registrando decisão…');
+            const { error } = await sbClient.rpc('pimc_admin_review_project', { p_project_id: p.id, p_decision: decision, p_note: null });
+            if (error) { modStatus(`Falha na moderação: ${error.message}`); button.disabled = false; return; }
+            await loadAdminProjects(); await sbLoadProjects();
+          });
+          actions.append(button);
+        }
+        article.append(actions);
+      }
+      list.append(article);
+    }
+  }
+
+  let refreshing = false;
+  async function refresh() {
+    if (refreshing) return;
+    refreshing = true;
+    const btn = $('refresh');
+    const prevText = btn?.textContent || '↻ Atualizar';
+    if (btn) { btn.disabled = true; btn.textContent = '↻ A atualizar…'; }
+    try {
+      const days = Number(document.querySelector('.period.active')?.dataset.days || 1);
+      await Promise.allSettled([loadMarket(), loadFX(), loadChart(days)]);
+    } finally {
+      refreshing = false;
+      if (btn) { btn.disabled = false; btn.textContent = prevText; }
+    }
+  }
+
+  function checkLaunchEnvironment() {
+    const https = location.protocol === 'https:', local = location.protocol === 'file:';
+    const configured = !!sbClient, lib = !!window.supabase?.createClient;
+    const items = [
+      `Origem: ${location.protocol}//${location.host || '(arquivo local)'}`,
+      `HTTPS: ${https ? 'ativo' : local ? 'arquivo local — publique em HTTPS' : 'não ativo'}`,
+      `Biblioteca Supabase: ${lib ? 'carregada' : 'indisponível'}`,
+      `Cliente Supabase: ${configured ? 'configurado' : 'não configurado'}`,
+      `Link compartilhável: ${https ? 'endereço publicado' : 'exige hospedagem HTTPS'}`
+    ];
+    const target = $('launch-diagnostics'); if (target) target.textContent = items.join(' | ');
+  }
+
+  bindTabsAndLegal();
+  document.querySelectorAll('.period').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.period').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    loadChart(Number(b.dataset.days));
+  }));
+  $('projectform')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const feedback = $('projectfeedback'); feedback.style.display = 'block';
+    const url = $('projecturl').value.trim();
+    if (url && !/^https:\/\//i.test(url)) { feedback.textContent = 'Informe um endereço iniciado por https://'; return; }
+    const item = { name: $('projectname').value.trim(), category: $('projectcategory').value, url, contact: $('projectcontact').value.trim(), description: $('projectdesc').value.trim() };
+    const button = e.target.querySelector('button[type="submit"]');
+    button.disabled = true; feedback.textContent = 'Enviando e verificando registro no Supabase…';
+    try { const ok = await sbSubmitProject(item); if (ok) e.target.reset(); }
+    catch (err) { feedback.textContent = `Falha inesperada: ${err?.message || String(err)}`; }
+    finally { button.disabled = false; }
+  });
+  $('project-dialog-close')?.addEventListener('click', closeProjectDetail);
+  $('project-dialog')?.addEventListener('close', () => {
+    if (location.hash.startsWith('#projeto=')) history.replaceState(null, '', location.pathname + location.search);
+  });
+  window.addEventListener('hashchange', openProjectHash);
+  $('directorysearch')?.addEventListener('input', filterDirectory);
+  $('directoryfilter')?.addEventListener('change', filterDirectory);
+  $('directory-refresh')?.addEventListener('click', () => sbLoadProjects());
+  $('refresh')?.addEventListener('click', refresh);
+  $('favtoggle')?.addEventListener('click', togglePiFav);
+  $('loadnews')?.addEventListener('click', loadNews);
+  $('piamount')?.addEventListener('input', updateConverter);
+  $('currency')?.addEventListener('change', updateConverter);
+  $('admin-load')?.addEventListener('click', loadAdminProjects);
+  $('launch-check')?.addEventListener('click', checkLaunchEnvironment);
+  $('sb-save')?.addEventListener('click', sbSave);
+  $('sb-test')?.addEventListener('click', sbTest);
+  $('sb-clear')?.addEventListener('click', () => { localStorage.removeItem(SB_CONFIG_KEY); sbClient = null; sbStatus('Configuração removida deste navegador.'); sbAuthStatus('Não conectado.'); });
+  $('sb-signup')?.addEventListener('click', sbSignup);
+  $('sb-login')?.addEventListener('click', sbLogin);
+  $('sb-logout')?.addEventListener('click', sbLogout);
+  window.addEventListener('resize', drawChart);
+
+  renderFavs();
+  renderSubmissions();
+  refresh();
+  sbInit();
+
+  const PRO_CFG_KEY = 'pimc_pro_config_v1';
+  const PRO_STATE_KEY = 'pimc_pro_state_v1';
+  let piSdkReady = false;
+
+  function getProConfig() {
+    try { return JSON.parse(localStorage.getItem(PRO_CFG_KEY) || '{}'); } catch { return {}; }
+  }
+  function getProState() {
+    try { return JSON.parse(localStorage.getItem(PRO_STATE_KEY) || '{}'); } catch { return {}; }
+  }
+  function setProStatus(msg, isPro = false) {
+    const el = $('pro-status');
+    const badge = $('pro-badge');
+    if (el) el.textContent = msg;
+    if (badge) {
+      badge.textContent = isPro ? 'Plano Pro Ativo' : 'Plano Gratuito';
+      badge.classList.toggle('active', !!isPro);
+    }
+  }
+  function initProUi() {
+    const cfg = getProConfig();
+    if ($('pi-verify-endpoint') && cfg.verifyEndpoint) $('pi-verify-endpoint').value = cfg.verifyEndpoint;
+    if ($('pi-sandbox-mode') && typeof cfg.sandbox === 'boolean') $('pi-sandbox-mode').value = String(cfg.sandbox);
+    const st = getProState();
+    if (st.lastTx && $('pro-last-tx')) {
+      $('pro-last-tx').textContent = `Última transação: ${st.lastTx.paymentId} (${st.lastTx.status || 'registrada'})`;
+    }
+    setProStatus(st.active ? 'Status: Pro ativo neste navegador (aguardando validação de sessão).' : 'Status: Gratuito. Faça login no Supabase para vincular sua conta.', !!st.active);
+    refreshProEntitlement();
+  }
+  function saveProConfig() {
+    const endpoint = ($('pi-verify-endpoint')?.value || '').trim();
+    if (endpoint && !/^https:\/\//i.test(endpoint)) {
+      setProStatus('Informe um endpoint iniciado por https:// ou deixe em branco.');
+      return;
+    }
+    const sandbox = ($('pi-sandbox-mode')?.value || 'true') === 'true';
+    localStorage.setItem(PRO_CFG_KEY, JSON.stringify({ verifyEndpoint: endpoint, sandbox }));
+    setProStatus(`Configuração Pro salva (${sandbox ? 'Sandbox' : 'Produção'}).`, !!getProState().active);
+  }
+  async function refreshProEntitlement() {
+    const st = getProState();
+    if (!sbClient) return;
+    try {
+      const { data: { user } } = await sbClient.auth.getUser();
+      if (!user) return;
+      const { data, error } = await sbClient
+        .from('pro_subscriptions')
+        .select('plan,status,payment_id,updated_at')
+        .eq('user_id', user.id)
+        .eq('status', 'completed')
+        .order('updated_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (!error && data) {
+        localStorage.setItem(PRO_STATE_KEY, JSON.stringify({ active: true, plan: data.plan, lastTx: { paymentId: data.payment_id, status: data.status } }));
+        setProStatus(`Status: Pro ativo (${data.plan}) vinculado a ${user.email}.`, true);
+        if ($('pro-last-tx')) $('pro-last-tx').textContent = `Última transação: ${data.payment_id} (${data.status})`;
+      } else if (st.active) {
+        setProStatus(`Status: Pro local em cache para ${user.email} (sem assinatura confirmada no banco).`, true);
+      }
+    } catch {}
+  }
+  function ensurePiSdk(sandbox = true) {
+    return new Promise(resolve => {
+      const initPi = () => {
+        try {
+          if (!piSdkReady && window.Pi?.init) {
+            window.Pi.init({ version: '2.0', sandbox: !!sandbox });
+            piSdkReady = true;
+          }
+        } catch {}
+        resolve(!!window.Pi?.createPayment);
+      };
+      if (window.Pi) return initPi();
+      const existing = document.querySelector('script[data-pi-sdk]');
+      if (existing) {
+        existing.addEventListener('load', initPi, { once: true });
+        existing.addEventListener('error', () => resolve(false), { once: true });
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = 'https://sdk.minepi.com/pi-sdk.js';
+      s.async = true;
+      s.dataset.piSdk = '1';
+      s.onload = initPi;
+      s.onerror = () => resolve(false);
+      document.body.appendChild(s);
+    });
+  }
+  async function notifyPaymentBackend(action, payload) {
+    const cfg = getProConfig();
+    if (!cfg.verifyEndpoint) return { skipped: true };
+    const res = await fetch(cfg.verifyEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, ...payload })
+    });
+    if (!res.ok) throw new Error(`Backend respondeu ${res.status}`);
+    return res.json().catch(() => ({ ok: true }));
+  }
+  async function payProWithPi() {
+    const btn = $('pi-pay-pro');
+    const planRaw = $('pi-plan-select')?.value || 'pro_monthly:5';
+    const [plan, amountStr] = planRaw.split(':');
+    const amount = Number(amountStr) || 5;
+    const sandbox = ($('pi-sandbox-mode')?.value || 'true') === 'true';
+    if (!sbClient) { setProStatus('Conecte o Supabase na aba Conexão online antes de assinar.'); return; }
+    const { data: { user } } = await sbClient.auth.getUser();
+    if (!user) { setProStatus('Faça login na aba Conexão online para vincular o Pro à sua conta.'); return; }
+    if (btn) btn.disabled = true;
+    setProStatus('Carregando Pi SDK…');
+    try {
+      const sdkOk = await ensurePiSdk(sandbox);
+      if (!sdkOk || !window.Pi?.createPayment) {
+        setProStatus('Pi SDK indisponível. Abra o PiMarket Cap dentro do Pi Browser para pagar com Pi.');
+        return;
+      }
+      setProStatus(`Aguardando aprovação de ${amount} PI no Pi Browser…`);
+      window.Pi.createPayment(
+        { amount, memo: `PiMarket Cap ${plan}`, metadata: { plan, userId: user.id, email: user.email } },
+        {
+          onReadyForServerApproval: async (paymentId) => {
+            try {
+              await notifyPaymentBackend('approve', { paymentId, plan, userId: user.id });
+              setProStatus(`Pagamento ${paymentId} enviado para aprovação…`);
+            } catch (e) {
+              setProStatus(`Falha ao aprovar no servidor: ${e.message}`);
+            }
+          },
+          onReadyForServerCompletion: async (paymentId, txid) => {
+            try {
+              const resp = await notifyPaymentBackend('complete', { paymentId, txid, plan, userId: user.id });
+              localStorage.setItem(PRO_STATE_KEY, JSON.stringify({ active: true, plan, lastTx: { paymentId, txid, status: resp?.skipped ? 'pending_server_verify' : 'completed' } }));
+              if ($('pro-last-tx')) $('pro-last-tx').textContent = `Última transação: ${paymentId} (${txid})`;
+              setProStatus(resp?.skipped ? 'Pagamento concluído no Pi Browser. Configure o endpoint backend para validação definitiva.' : 'Assinatura Pro confirmada e ativa!', true);
+            } catch (e) {
+              setProStatus(`Erro ao concluir no servidor: ${e.message}`);
+            }
+          },
+          onCancel: () => setProStatus('Pagamento cancelado pelo usuário.'),
+          onError: (err) => setProStatus(`Erro no pagamento Pi: ${err?.message || 'falha desconhecida'}`)
+        }
+      );
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+  function exportProData() {
+    const payload = {
+      app: 'PiMarket Cap V11',
+      exportedAt: new Date().toISOString(),
+      favorites: getFav(),
+      projectFavorites: getProjectFavs(),
+      proState: getProState()
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'pimarketcap-pro-backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    setProStatus('Backup JSON exportado com sucesso.', !!getProState().active);
+  }
+    async function payProWithPi() {
+    const btn = $('pi-pay-pro');
+    const planRaw = $('pi-plan-select')?.value || 'pro_monthly:5';
+    const [plan, amountStr] = planRaw.split(':');
+    const amount = Number(amountStr) || 5;
+    const sandbox = ($('pi-sandbox-mode')?.value || 'true') === 'true';
+
+    if (!sbClient) { setProStatus('Conecte o Supabase na aba Conexão online antes de assinar.'); return; }
+    const { data: { user } } = await sbClient.auth.getUser();
+    if (!user) { setProStatus('Faça login na aba Conexão online para vincular o Pro à sua conta.'); return; }
+
+    if (btn) btn.disabled = true;
+    setProStatus('1. Autenticando escopo payments no Pi Browser…');
+
+    try {
+      const sdkOk = await ensurePiSdk(sandbox);
+      if (!sdkOk || !window.Pi?.createPayment) {
+        setProStatus('Pi SDK indisponível. Abra o PiMarket Cap dentro do Pi Browser.');
+        return;
+      }
+
+      if (typeof window.Pi.authenticate === 'function') {
+        const auth = await window.Pi.authenticate(['payments'], (payment) => {
+          setProStatus('Pagamento incompleto encontrado: ' + (payment?.identifier || 'sem ID'));
+          onPiIncompletePaymentFound(payment);
+        });
+        setProStatus(`2. Autenticado (${auth?.user?.username || 'ok'}). Abrindo modal de ${amount} PI…`);
+      } else {
+        setProStatus(`2. Abrindo modal de ${amount} PI…`);
+      }
+
+      window.Pi.createPayment(
+        { amount, memo: `PiMarket Cap ${plan}`, metadata: { plan, userId: user.id, email: user.email } },
+        {
+          onReadyForServerApproval: async (paymentId) => {
+            setProStatus(`3. Callback approve recebido: ${paymentId}`);
+            try {
+              await notifyPaymentBackend('approve', { paymentId, plan, userId: user.id });
+              setProStatus(`4. Approve enviado ao Supabase: ${paymentId}`);
+            } catch (e) {
+              setProStatus(`Erro no approve: ${e.message}`);
+            }
+          },
+          onReadyForServerCompletion: async (paymentId, txid) => {
+            setProStatus(`5. Callback complete recebido: ${paymentId}`);
+            try {
+              const resp = await notifyPaymentBackend('complete', { paymentId, txid, plan, userId: user.id });
+              localStorage.setItem(PRO_STATE_KEY, JSON.stringify({
+                active: true,
+                plan,
+                lastTx: { paymentId, txid, status: resp?.skipped ? 'pending_server_verify' : 'completed' }
+              }));
+              if ($('pro-last-tx')) $('pro-last-tx').textContent = `Última transação: ${paymentId} (${txid})`;
+              setProStatus(
+                resp?.skipped
+                  ? 'Pagamento concluído no Pi Browser. Configure o endpoint backend para validação definitiva.'
+                  : 'Assinatura Pro confirmada e ativa!',
+                true
+              );
+              await refreshProEntitlement();
+            } catch (e) {
+              setProStatus(`Erro no complete: ${e.message}`);
+            }
+          },
+          onCancel: (paymentId) => setProStatus(`Cancelado: ${paymentId || 'pelo usuário'}`),
+          onError: (err) => setProStatus(`Erro SDK: ${err?.message || JSON.stringify(err)}`)
+        }
+      );
+    } catch (e) {
+      setProStatus(`Erro na etapa: ${e?.message || JSON.stringify(e)}`);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  $('pi-pay-pro')?.addEventListener('click', payProWithPi);
+  $('pro-save-cfg')?.addEventListener('click', saveProConfig);
+  $('pro-export-btn')?.addEventListener('click', exportProData);
+  initProUi();
+  setInterval(loadMarket, 60000);
+})();
+</script></body></html>
