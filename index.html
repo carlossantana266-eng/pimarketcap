@@ -153,8 +153,8 @@ button:active:not(:disabled){transform:scale(.97)}
         <div class="field">
           <label for="pi-sandbox-mode">Ambiente Pi SDK</label>
           <select id="pi-sandbox-mode">
+            <option value="false" selected>Produção (Mainnet)</option>
             <option value="true">Sandbox (testes Develop)</option>
-            <option value="false">Produção (Mainnet)</option>
           </select>
         </div>
       </div>
@@ -808,7 +808,10 @@ button:active:not(:disabled){transform:scale(.97)}
   function initProUi() {
     const cfg = getProConfig();
     if ($('pi-verify-endpoint') && cfg.verifyEndpoint) $('pi-verify-endpoint').value = cfg.verifyEndpoint;
-    if ($('pi-sandbox-mode') && typeof cfg.sandbox === 'boolean') $('pi-sandbox-mode').value = String(cfg.sandbox);
+    if ($('pi-sandbox-mode')) {
+      const sandboxVal = typeof cfg.sandbox === 'boolean' ? cfg.sandbox : false;
+      $('pi-sandbox-mode').value = String(sandboxVal);
+    }
     const st = getProState();
     if (st.lastTx && $('pro-last-tx')) {
       $('pro-last-tx').textContent = `Última transação: ${st.lastTx.paymentId} (${st.lastTx.status || 'registrada'})`;
@@ -824,7 +827,7 @@ button:active:not(:disabled){transform:scale(.97)}
       setProStatus('Informe um endpoint iniciado por https:// ou deixe em branco.');
       return;
     }
-    const sandbox = ($('pi-sandbox-mode')?.value || 'true') === 'true';
+    const sandbox = ($('pi-sandbox-mode')?.value || 'false') === 'true';
     localStorage.setItem(PRO_CFG_KEY, JSON.stringify({ verifyEndpoint: endpoint, sandbox }));
     setProStatus(`Configuração Pro salva (${sandbox ? 'Sandbox' : 'Produção'}).`, !!getProState().active);
   }
@@ -853,7 +856,7 @@ button:active:not(:disabled){transform:scale(.97)}
       }
     } catch {}
   }
-  function ensurePiSdk(sandbox = true) {
+  function ensurePiSdk(sandbox = false) {
     return new Promise(resolve => {
       const finish = () => {
         try {
@@ -936,7 +939,7 @@ button:active:not(:disabled){transform:scale(.97)}
     const planRaw = $('pi-plan-select')?.value || 'pro_monthly:5';
     const [plan, amountStr] = planRaw.split(':');
     const amount = Number(amountStr) || 5;
-    const sandbox = ($('pi-sandbox-mode')?.value || 'true') === 'true';
+    const sandbox = ($('pi-sandbox-mode')?.value || 'false') === 'true';
 
     if (!sbClient) { setProStatus('Conecte o Supabase na aba Conexão online antes de assinar.'); return; }
     const { data: { user } } = await sbClient.auth.getUser();
